@@ -1,0 +1,43 @@
+# Operação Poeira — pacote Android e PC
+
+Este pacote prepara o jogo HTML para:
+- PC: jogar pelo navegador (Chrome/Edge/Firefox).
+- Android: instalar como PWA pelo Chrome e, opcionalmente, gerar um APK usando Capacitor.
+
+## Importante antes de publicar
+O jogo ainda carrega Three.js pela CDN do cdnjs e uma fonte do Google Fonts. A primeira abertura precisa de internet. O service worker tenta guardar a biblioteca Three.js depois do primeiro carregamento, mas isso precisa ser testado em hospedagem HTTPS. Não é um pacote totalmente offline garantido.
+
+## Testar no PC
+1. Publique a pasta `www` em uma hospedagem HTTPS estática (por exemplo, GitHub Pages, Netlify ou Cloudflare Pages).
+2. Abra o endereço no Chrome/Edge.
+3. Teste iniciar partidas, controles, áudio e redimensionamento.
+
+## Instalar no Android sem APK
+1. Publique `www` em HTTPS.
+2. Abra o endereço no Chrome do Android.
+3. Menu ⋮ → `Instalar app` ou `Adicionar à tela inicial`.
+4. Teste em aparelho real, de preferência em modo paisagem.
+
+## Gerar APK com Capacitor (requer PC, Node.js e Android Studio)
+1. Instale Node.js LTS e Android Studio com Android SDK.
+2. Abra um terminal nesta pasta.
+3. Execute:
+   `npm install`
+4. Adicione o projeto Android:
+   `npx cap add android`
+5. Sincronize:
+   `npx cap sync android`
+6. Abra no Android Studio:
+   `npx cap open android`
+7. No Android Studio, aguarde o Gradle sincronizar e use Build → Build Bundle(s) / APK(s) → Build APK(s).
+8. Teste o APK em aparelhos Android antes de distribuir.
+
+## Estado atual
+- O HTML original foi mantido como `www/index.html`.
+- Foram adicionados manifest, ícones e service worker para PWA.
+- Foi incluída a configuração inicial do Capacitor para gerar um projeto Android.
+- Nenhum APK assinado foi gerado neste pacote; isso exige Android SDK/Gradle e uma chave de assinatura para distribuição final.
+- O arquivo usa Three.js r128 pela CDN. Para uma versão realmente independente da internet, é recomendável incluir a biblioteca localmente e testar novamente.
+
+## Distribuição
+Para compartilhar com jogadores, publique a versão web em HTTPS. Para distribuir APK fora da Play Store, forneça o arquivo com instruções claras e mantenha uma versão assinada. Para Play Store, será necessário preparar também a ficha do app, política de privacidade se houver coleta de dados, classificação indicativa e o formato de publicação exigido pela loja.
